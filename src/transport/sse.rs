@@ -17,7 +17,7 @@ use std::task::{Context, Poll};
 
 use axum::Router;
 use axum::body::Bytes;
-use axum::extract::{Query, State};
+use axum::extract::{DefaultBodyLimit, Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::response::sse::{Event, KeepAlive, Sse};
 use axum::response::{IntoResponse, Response};
@@ -32,6 +32,12 @@ use tokio_util::sync::CancellationToken;
 
 use super::guard::{Guard, require_json};
 use super::{MESSAGE_PATH, Options, SSE_PATH, interrupted};
+
+/// The largest message the message endpoint reads, in bytes. It is
+/// Axum's default, named so that it is a decision rather than an
+/// accident: a larger body is refused with `413` before it is buffered
+/// in full, and well before it is parsed.
+const MAX_MESSAGE_BYTES: usize = 2 * 1024 * 1024;
 
 /// One session's inbox: the channel its posted messages go down.
 type Inbox = mpsc::Sender<ClientJsonRpcMessage>;
@@ -81,6 +87,7 @@ where
         // Without the trailing slash too: clients differ on whether
         // they keep it, and a 404 over a slash is a poor way to fail.
         .route(MESSAGE_PATH.trim_end_matches('/'), post(post_message::<H>))
+        .layer(DefaultBodyLimit::max(MAX_MESSAGE_BYTES))
         .with_state(state);
     axum::serve(listener, router)
         .with_graceful_shutdown(async move {
@@ -173,12 +180,7 @@ async fn post_message<H: ServerHandler>(
     {
         return refused.into_response();
     }
-    let message: ClientJsonRpcMessage = match serde_json::from_slice(&body) {
-        Ok(message) => message,
-        Err(e) => {
-            return (StatusCode::BAD_REQUEST, format!("invalid JSON-RPC: {e}")).into_response();
-        }
-    };
+    // The session first: a caller that holds none gets nothing parsed.
     let inbox = state
         .sessions
         .lock()
@@ -188,12 +190,41 @@ async fn post_message<H: ServerHandler>(
     let Some(mut inbox) = inbox else {
         return (StatusCode::NOT_FOUND, "no such session").into_response();
     };
+    let message = match parse_message(&body) {
+        Ok(message) => message,
+        Err(refused) => return refused.into_response(),
+    };
     match inbox.send(message).await {
         Ok(()) => StatusCode::ACCEPTED.into_response(),
         // The service has gone but the stream has not yet been torn
         // down: the session is over.
         Err(_) => (StatusCode::GONE, "session closed").into_response(),
     }
+}
+
+/// One posted body as a client JSON-RPC message.
+///
+/// The body is bounded by [`MAX_MESSAGE_BYTES`] before it gets here and
+/// is checked again, so the bound holds for any caller. It must then
+/// be a JSON object, as every JSON-RPC 2.0 message is, before the
+/// SDK's typed message enum decides whether it is a request, a
+/// notification or a response. Nothing but those closed types is ever
+/// built from it.
+fn parse_message(body: &[u8]) -> Result<ClientJsonRpcMessage, (StatusCode, String)> {
+    if body.len() > MAX_MESSAGE_BYTES {
+        return Err((
+            StatusCode::PAYLOAD_TOO_LARGE,
+            format!("a message is at most {MAX_MESSAGE_BYTES} bytes"),
+        ));
+    }
+    if body.iter().find(|b| !b.is_ascii_whitespace()) != Some(&b'{') {
+        return Err((
+            StatusCode::BAD_REQUEST,
+            "invalid JSON-RPC: a message is a JSON object".to_owned(),
+        ));
+    }
+    serde_json::from_slice(body)
+        .map_err(|e| (StatusCode::BAD_REQUEST, format!("invalid JSON-RPC: {e}")))
 }
 
 /// Ends the session when the event stream is dropped -- which is how
@@ -250,5 +281,20 @@ mod tests {
             max_sessions: 1,
         };
         assert_eq!(format!("{state:?}"), "SseState { .. }");
+    }
+
+    #[test]
+    fn a_message_is_a_bounded_json_object() {
+        let ping = br#"{"jsonrpc":"2.0","id":1,"method":"ping"}"#;
+        assert!(parse_message(ping).is_ok());
+        assert!(parse_message(b"  \n{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"ping\"}").is_ok());
+        for bad in [&b"[]"[..], b"\"ping\"", b"", b"   ", b"{not json"] {
+            let (status, _) = parse_message(bad).unwrap_err();
+            assert_eq!(status, StatusCode::BAD_REQUEST, "{bad:?}");
+        }
+        let mut big = br#"{"jsonrpc":"2.0","id":1,"method":"ping","p":""#.to_vec();
+        big.resize(MAX_MESSAGE_BYTES + 1, b'x');
+        let (status, _) = parse_message(&big).unwrap_err();
+        assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
     }
 }

@@ -14,7 +14,7 @@ the parent `noyalib` crate at the same version, published from
 
 ## Reporting a Vulnerability
 
-Report security vulnerabilities by emailing **sebastian.rousseau@gmail.com**.
+Report security vulnerabilities through [GitHub private vulnerability reporting](https://github.com/sebastienrousseau/noyalib-mcp/security/advisories/new).
 
 Do not open a public issue for security reports.
 
@@ -108,9 +108,11 @@ What a client can still do inside the root, by design:
 - Every tool call runs on a blocking thread under a 30 second limit.
   Past it the client is answered with an error at once; the thread
   cannot be interrupted and finishes in the background.
-- There is no JSON-RPC message-size cap of the server's own. A stdio
-  line is read whole, and an HTTP body is bounded by the HTTP stack's
-  defaults (2 MB on the SSE message endpoint).
+- A stdio line is read whole, and a streamable HTTP body is bounded by
+  the HTTP stack's defaults. The legacy SSE message endpoint caps a
+  posted message at 2 MiB (`413` above it), finds the session before
+  it parses anything (an unknown session is `404` with nothing
+  deserialized), and accepts only a JSON object.
 - Error messages repeat at most 120 bytes of a client's path or value.
 
 ### Tool inventory stability

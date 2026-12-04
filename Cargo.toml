@@ -10,7 +10,7 @@ documentation = "https://docs.rs/noyalib-mcp"
 readme = "README.md"
 keywords = ["yaml", "mcp", "ai", "claude", "tooling"]
 categories = ["command-line-utilities", "encoding"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 
 [lib]
 name = "noyalib_mcp"
