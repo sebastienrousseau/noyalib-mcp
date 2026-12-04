@@ -11,6 +11,30 @@ and versions in lockstep with the
 [`noyalib`](https://github.com/sebastienrousseau/noyalib) core crate —
 see that repository's `CHANGELOG.md` for the release-wide notes.
 
+## [Unreleased]
+
+### Fixed
+
+- The legacy SSE message endpoint finds the session before it parses
+  a posted body: an unknown session is `404` with nothing
+  deserialized, where a malformed body there used to be `400`. The
+  2 MiB cap is now explicit, and a body must be a JSON object.
+
+### Changed
+
+- `glama.json` names the six tools and three transports the server
+  has, offers `cargo install`, and drops tags that describe the core
+  library rather than the server. The README's Glama badge matches
+  the house form.
+
+### Dependencies
+
+- `rmcp` 3.11.0 and `uuid` 1.29.3 in the lockfile (#163, #162).
+- GitHub Actions group update (#164).
+- `pin-project-lite` 0.2.19: 0.2.17 was yanked, and 0.2.19 fixes
+  macro parsing that accepted a `Drop` pattern breaking the pin drop
+  guarantee.
+
 ## [v0.0.64] - 2026-11-24
 
 ### Changed
