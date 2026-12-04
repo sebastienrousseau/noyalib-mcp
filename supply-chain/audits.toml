@@ -241,6 +241,11 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "0.2.16 -> 0.2.17"
 
+[[audits.pin-project-lite]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.2.17 -> 0.2.19"
+
 [[audits.plotters-svg]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
@@ -292,6 +297,11 @@ who = "OpenAI Codex"
 criteria = "safe-to-deploy"
 delta = "3.7.0 -> 3.9.0"
 notes = "Authenticated the retained main baseline archive (SHA-256 ece64e19631fc38758181e637c15509a2c2709ee53bfde1e1d58f9dc991f919e). Reviewed the exact 3.7.0-to-3.9.0 delta against the prior complete 3.5.1-to-3.9.0 review. Only four added lines absent from the prior review occur in test session setup/cleanup; runtime additions are covered. Existing bounds, transport/session association and lock/drop invariants preserve the reviewed safety properties. Target SHA-256 d24a7e92f4bcaa36b97fa93c4fa7ca8f3e669eced949345b3462dba333c7f909. See supply-chain/reviews/const-oid-interim.md."
+
+[[audits.rmcp]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "3.10.0 -> 3.11.0"
 
 [[audits.rmcp-macros]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
@@ -372,6 +382,11 @@ who = "Claude Code (claude-opus-5-5)"
 criteria = "safe-to-deploy"
 delta = "1.29.0 -> 1.29.2"
 notes = "Reviewed the published crate diff. timestamp.rs moves to saturating nanosecond arithmetic and a Mutex-guarded monotonic clock, with new tests; target cfgs switch from target_arch wasm32 to target_family wasm; zerocopy is gated behind cfg(uuid_unstable) and the optional rand moves to 0.20. No unsafe, I/O, process, FFI or build script added."
+
+[[audits.uuid]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.29.2 -> 1.29.3"
 
 [[audits.walkdir]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
