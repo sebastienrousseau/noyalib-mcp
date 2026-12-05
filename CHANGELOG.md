@@ -29,7 +29,12 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 
 ### Dependencies
 
-- `rmcp` 3.11.0 and `uuid` 1.29.3 in the lockfile (#163, #162).
+- `rmcp` 3.12.1 with default features off, which drops `chrono`
+  (unmaintained, RUSTSEC-2026-0543) and nine crates it brought; rmcp
+  now uses `jiff`. The advisory's ignore entries in `deny.toml` and
+  `osv-scanner.toml` are gone, so `chrono` cannot return unnoticed.
+- `uuid` 1.29.3 in the lockfile (#162); `rmcp` 3.11.0 (#163) is
+  superseded by 3.12.1.
 - GitHub Actions group update (#164).
 - `pin-project-lite` 0.2.19: 0.2.17 was yanked, and 0.2.19 fixes
   macro parsing that accepted a `Drop` pattern breaking the pin drop

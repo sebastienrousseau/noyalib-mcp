@@ -11,3 +11,4 @@ repository's [`docs/adr/`](https://github.com/sebastienrousseau/noyalib/tree/mai
 
 - [0001. Serve stdio, streamable HTTP and SSE from one command line](0001-three-transports-one-command-line.md)
 - [0002. Bound blocking work by job lifetime](0002-bounded-blocking-work.md)
+- [0003. Move to rmcp 3.12.1 to drop the unmaintained chrono](0003-rmcp-3-12-drops-chrono.md)
