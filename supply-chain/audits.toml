@@ -111,6 +111,24 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "1.0.15 -> 1.0.18"
 
+[[audits.jiff]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
+
+[[audits.jiff-core]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
+
+[[audits.jiff-static]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+version = "1.1.0"
+notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
+
 [[audits.jsonschema-regex]]
 who = "OpenAI Codex"
 criteria = "safe-to-deploy"
@@ -251,6 +269,18 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "0.3.3 -> 0.3.7"
 
+[[audits.portable-atomic]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+version = "1.15.0"
+notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
+
+[[audits.portable-atomic-util]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+version = "0.2.8"
+notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
+
 [[audits.proc-macro2]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
@@ -303,6 +333,12 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "3.10.0 -> 3.11.0"
 
+[[audits.rmcp]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "3.11.0 -> 3.12.1"
+notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
+
 [[audits.rmcp-macros]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
@@ -319,6 +355,12 @@ who = "OpenAI Codex"
 criteria = "safe-to-deploy"
 delta = "3.8.0 -> 3.9.0"
 notes = "Authenticated baseline archive SHA-256 8b0748e054a5f5598b3213cf72099ae6b2745ba4d996c59ccf455150a7dbb839. All packaged Rust source in 3.9.0 is byte-identical to 3.8.0. Only package metadata and changelog change; no new generated code or capabilities. See supply-chain/reviews/const-oid-interim.md."
+
+[[audits.rmcp-macros]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "3.11.0 -> 3.12.1"
+notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
 
 [[audits.rustc-hash]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
