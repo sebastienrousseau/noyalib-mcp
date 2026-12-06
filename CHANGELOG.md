@@ -33,6 +33,10 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
   (unmaintained, RUSTSEC-2026-0543) and nine crates it brought; rmcp
   now uses `jiff`. The advisory's ignore entries in `deny.toml` and
   `osv-scanner.toml` are gone, so `chrono` cannot return unnoticed.
+- The fuzz harness (`fuzz/`) moves to `rmcp` 3.12.1 with default
+  features off as well. Its lockfile still held rmcp 3.9.0 and
+  `chrono`, which kept Scorecard's Vulnerabilities alert open after the
+  main lockfile was clean.
 - `uuid` 1.29.3 in the lockfile (#162); `rmcp` 3.11.0 (#163) is
   superseded by 3.12.1.
 - GitHub Actions group update (#164).
