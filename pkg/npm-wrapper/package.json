@@ -4,7 +4,7 @@
   "version": "0.0.64",
   "description": "Model Context Protocol server for noyalib YAML tools — parse, format, get, set, validate over JSON-RPC stdio.",
   "license": "MIT OR Apache-2.0",
-  "author": "Sebastien Rousseau <sebastian.rousseau@gmail.com>",
+  "author": "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>",
   "repository": {
     "type": "git",
     "url": "https://github.com/sebastienrousseau/noyalib-mcp.git",

@@ -11,6 +11,39 @@ and versions in lockstep with the
 [`noyalib`](https://github.com/sebastienrousseau/noyalib) core crate —
 see that repository's `CHANGELOG.md` for the release-wide notes.
 
+## [Unreleased]
+
+### Fixed
+
+- The legacy SSE message endpoint finds the session before it parses
+  a posted body: an unknown session is `404` with nothing
+  deserialized, where a malformed body there used to be `400`. The
+  2 MiB cap is now explicit, and a body must be a JSON object.
+
+### Changed
+
+- `glama.json` names the six tools and three transports the server
+  has, offers `cargo install`, and drops tags that describe the core
+  library rather than the server. The README's Glama badge matches
+  the house form.
+
+### Dependencies
+
+- `rmcp` 3.12.1 with default features off, which drops `chrono`
+  (unmaintained, RUSTSEC-2026-0543) and nine crates it brought; rmcp
+  now uses `jiff`. The advisory's ignore entries in `deny.toml` and
+  `osv-scanner.toml` are gone, so `chrono` cannot return unnoticed.
+- `uuid` 1.29.3 in the lockfile (#162); `rmcp` 3.11.0 (#163) is
+  superseded by 3.12.1.
+- GitHub Actions group update (#164).
+- `cross-spawn` 7.1.2 in the MCP Inspector check's lockfile
+  (`tests/inspector`), through an override: 7.0.6 carried
+  GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh, which failed the
+  check's `npm audit` step.
+- `pin-project-lite` 0.2.19: 0.2.17 was yanked, and 0.2.19 fixes
+  macro parsing that accepted a `Drop` pattern breaking the pin drop
+  guarantee.
+
 ## [v0.0.64] - 2026-11-24
 
 ### Changed

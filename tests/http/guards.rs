@@ -172,3 +172,36 @@ fn sse_refuses_what_it_cannot_route() {
     }
     assert_eq!(gone, 404, "the session outlived its stream");
 }
+
+#[test]
+fn sse_reads_no_body_for_a_session_it_does_not_hold() {
+    // An unknown session is refused before its body is parsed, so a
+    // caller with no session cannot make the server deserialize
+    // anything. A malformed body there is still a 404, not a 400.
+    let server = Server::start("sse");
+    let r = Http::send(
+        &server.addr,
+        "POST",
+        "/messages/?sessionId=unknown",
+        &[JSON],
+        "{not json",
+    );
+    assert_eq!(r.status, 404);
+}
+
+#[test]
+fn sse_bounds_a_posted_message() {
+    // The legacy transport caps a posted message at 2 MiB before it is
+    // parsed; a larger one is refused with 413 and the session lives on.
+    let server = Server::start("sse");
+    let mut stream = Http::send(&server.addr, "GET", "/sse", &[], "");
+    let (_, endpoint) = stream.next_event();
+    let padding = "x".repeat(2 * 1024 * 1024);
+    let big = format!(r#"{{"jsonrpc":"2.0","id":1,"method":"ping","p":"{padding}"}}"#);
+    let r = Http::send(&server.addr, "POST", &endpoint, &[JSON], &big);
+    assert_eq!(r.status, 413);
+    let ping = r#"{"jsonrpc":"2.0","id":1,"method":"ping"}"#;
+    let r = Http::send(&server.addr, "POST", &endpoint, &[JSON], ping);
+    assert_eq!(r.status, 202);
+    assert_eq!(stream.next_message()["id"], 1);
+}
