@@ -36,6 +36,10 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 - `uuid` 1.29.3 in the lockfile (#162); `rmcp` 3.11.0 (#163) is
   superseded by 3.12.1.
 - GitHub Actions group update (#164).
+- `cross-spawn` 7.1.2 in the MCP Inspector check's lockfile
+  (`tests/inspector`), through an override: 7.0.6 carried
+  GHSA-ghv9-86vm-4v8m and GHSA-m6qr-m48x-3xhh, which failed the
+  check's `npm audit` step.
 - `pin-project-lite` 0.2.19: 0.2.17 was yanked, and 0.2.19 fixes
   macro parsing that accepted a `Drop` pattern breaking the pin drop
   guarantee.

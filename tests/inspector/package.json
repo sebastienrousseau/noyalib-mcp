@@ -9,6 +9,7 @@
     "@modelcontextprotocol/inspector": "2.14.0"
   },
   "overrides": {
-    "ws": "^8.23.0"
+    "ws": "^8.23.0",
+    "cross-spawn": "^7.1.0"
   }
 }
