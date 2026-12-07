@@ -13,6 +13,8 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 
 ## [Unreleased]
 
+## [v0.0.65] - 2026-12-07
+
 ### Fixed
 
 - The legacy SSE message endpoint finds the session before it parses
@@ -22,6 +24,10 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 
 ### Changed
 
+- The exact core pin advances to `=0.0.65`. The core now reports a
+  non-printable character in a scalar or comment at the character
+  itself, not where scanning stopped (noyalib #552), and its
+  `validate-schema` feature moves to jsonschema 0.63.
 - `glama.json` names the six tools and three transports the server
   has, offers `cargo install`, and drops tags that describe the core
   library rather than the server. The README's Glama badge matches
@@ -47,6 +53,8 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 - `pin-project-lite` 0.2.19: 0.2.17 was yanked, and 0.2.19 fixes
   macro parsing that accepted a `Drop` pattern breaking the pin drop
   guarantee.
+- GitHub Actions group update (#167).
+- `regex` 1.13.2 in the lockfiles, which jsonschema 0.63 needs.
 
 ## [v0.0.64] - 2026-11-24
 

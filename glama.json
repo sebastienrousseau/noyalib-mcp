@@ -6,7 +6,7 @@
   "title": "noyalib-mcp: lossless YAML 1.2 editing and JSON Schema validation over MCP",
   "display_name": "Noyalib MCP",
   "description": "Model Context Protocol server exposing noyalib's lossless YAML 1.2 editing to AI agents: 6 tools, noyalib_parse, noyalib_get, noyalib_set, noyalib_set_multidoc, noyalib_edit and noyalib_validate (JSON Schema), that read, edit and check YAML while keeping comments and formatting. Pure Rust with no unsafe code and no configuration; one binary speaking MCP over stdio, streamable HTTP (/mcp) or the older HTTP+SSE transport. Works with Claude Desktop, Claude Code, Cursor, Zed and Continue.dev.",
-  "version": "0.0.64",
+  "version": "0.0.65",
   "repository": "https://github.com/sebastienrousseau/noyalib-mcp",
   "homepage": "https://github.com/sebastienrousseau/noyalib-mcp",
   "license": "Apache-2.0 OR MIT",
@@ -34,12 +34,12 @@
         "run",
         "--rm",
         "-i",
-        "ghcr.io/sebastienrousseau/noyalib-mcp:0.0.64"
+        "ghcr.io/sebastienrousseau/noyalib-mcp:0.0.65"
       ]
     }
   },
   "installation": {
     "cargo": "cargo install noyalib-mcp --locked",
-    "docker": "docker run --rm -i ghcr.io/sebastienrousseau/noyalib-mcp:0.0.64"
+    "docker": "docker run --rm -i ghcr.io/sebastienrousseau/noyalib-mcp:0.0.65"
   }
 }
