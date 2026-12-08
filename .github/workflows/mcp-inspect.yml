@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: sebastienrousseau/noyalib
-          ref: cbbd1d65ecd4606e27c480947a08f6c9899062a4 # feat/v0.0.64
+          ref: a2fe60e61577c2e1a845ceddca2cd2e1af931fac # feat/v0.0.65
           persist-credentials: false
           path: .candidate-core
 

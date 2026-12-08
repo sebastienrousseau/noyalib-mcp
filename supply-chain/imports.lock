@@ -5,6 +5,10 @@
 version = "0.0.64"
 audited_as = "0.0.63"
 
+[[unpublished.noyalib-mcp]]
+version = "0.0.65"
+audited_as = "0.0.64"
+
 [[publisher.bumpalo]]
 version = "3.20.3"
 when = "2026-05-22"
@@ -20,8 +24,8 @@ user-login = "keith-hall"
 user-name = "Keith Hall"
 
 [[publisher.jsonschema]]
-version = "0.61.0"
-when = "2026-11-08"
+version = "0.63.2"
+when = "2026-11-26"
 user-id = 82692
 user-login = "Stranger6667"
 user-name = "Dmitry Dygalo"
@@ -34,13 +38,13 @@ user-login = "sunfishcode"
 user-name = "Dan Gohman"
 
 [[publisher.noyalib]]
-version = "0.0.64"
-when = "2026-11-23"
+version = "0.0.65"
+when = "2026-12-08"
 trusted-publisher = "github:sebastienrousseau/noyalib"
 
 [[publisher.referencing]]
-version = "0.61.2"
-when = "2026-11-12"
+version = "0.63.2"
+when = "2026-11-26"
 user-id = 82692
 user-login = "Stranger6667"
 user-name = "Dmitry Dygalo"
@@ -51,6 +55,13 @@ when = "2026-10-27"
 user-id = 6825
 user-login = "sunfishcode"
 user-name = "Dan Gohman"
+
+[[publisher.serde_json]]
+version = "1.0.157"
+when = "2026-12-07"
+user-id = 3618
+user-login = "dtolnay"
+user-name = "David Tolnay"
 
 [[publisher.tokio]]
 version = "1.54.1"
@@ -432,11 +443,6 @@ criteria = "safe-to-deploy"
 delta = "0.4.1 -> 0.5.0"
 notes = "Minor changes for a `no_std` upgrade but otherwise everything looks as expected."
 
-[[audits.bytecode-alliance.audits.iana-time-zone-haiku]]
-who = "Dan Gohman <dev@sunfishcode.online>"
-criteria = "safe-to-deploy"
-version = "0.1.2"
-
 [[audits.bytecode-alliance.audits.itertools]]
 who = "Nick Fitzgerald <fitzgen@gmail.com>"
 criteria = "safe-to-deploy"
@@ -537,12 +543,6 @@ who = "Alex Crichton <alex@alexcrichton.com>"
 criteria = "safe-to-deploy"
 delta = "0.2.13 -> 0.2.14"
 notes = "No substantive changes in this update"
-
-[[audits.bytecode-alliance.audits.portable-atomic-util]]
-who = "Alex Crichton <alex@alexcrichton.com>"
-criteria = "safe-to-deploy"
-version = "0.2.8"
-notes = "Lots of unsafe code, as to be expected, but mostly a copy of the standard library's `arc.rs` and otherwise nothing awry here."
 
 [[audits.bytecode-alliance.audits.semver]]
 who = "Pat Hickey <phickey@fastly.com>"
@@ -746,13 +746,6 @@ who = "Lukasz Anforowicz <lukasza@chromium.org>"
 criteria = "safe-to-run"
 delta = "0.7.1 -> 0.7.2"
 notes = "No `.rs` changes in the delta."
-aggregated-from = "https://chromium.googlesource.com/chromium/src/+/main/third_party/rust/chromium_crates_io/supply-chain/audits.toml?format=TEXT"
-
-[[audits.google.audits.core-foundation-sys]]
-who = "Manish Goregaokar <manishearth@google.com>"
-criteria = "safe-to-deploy"
-version = "0.8.7"
-notes = "OSX system APIs"
 aggregated-from = "https://chromium.googlesource.com/chromium/src/+/main/third_party/rust/chromium_crates_io/supply-chain/audits.toml?format=TEXT"
 
 [[audits.google.audits.crossbeam-epoch]]
