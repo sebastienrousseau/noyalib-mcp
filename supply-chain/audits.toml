@@ -141,6 +141,12 @@ criteria = "safe-to-deploy"
 delta = "0.60.2 -> 0.61.2"
 notes = "Reviewed the packaged source delta: two new modules (repetition.rs, sequence.rs) rewrite ECMA-262 patterns into cheaper regex-syntax forms with fixed size budgets, and the translator runs in one pass. No unsafe code, IO, environment, process or network access; unwrap and expect appear only in tests. No dependency changes. Publisher remains Dmitry Dygalo (crates.io user 82692)."
 
+[[audits.jsonschema-regex]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.61.2 -> 0.63.2"
+notes = "Reviewed with Claude Code (claude-opus-5-5): lookarounds, named groups and backreferences are now rewritten for fancy-regex by masking each construct in place (mask never longer than the construct), and the ASCII fast path expands alternations and fixed-count groups under MAX_BRANCHES = 8, MAX_SLOTS and the range budget. Safe Rust only; no IO, environment, process or network access; no dependency changes. Publisher remains Dmitry Dygalo (crates.io user 82692)."
+
 [[audits.jsonschema-value]]
 who = "OpenAI Codex"
 criteria = "safe-to-deploy"
@@ -152,6 +158,12 @@ who = "Claude Code (claude-opus-5-5)"
 criteria = "safe-to-deploy"
 delta = "0.60.2 -> 0.61.2"
 notes = "Reviewed the packaged source delta: an exact i64 fast path in number comparison, name-node iteration over members, and a string-length bound helper. New unsafe blocks are confined to the Ruby (magnus) and Python (pyo3) bindings, which are behind features noyalib does not enable (it uses default, serde_json); the jsonb thread-local buffer is behind the jsonb feature. No IO or network access. Publisher remains Dmitry Dygalo (crates.io user 82692)."
+
+[[audits.jsonschema-value]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.61.2 -> 0.63.2"
+notes = "Reviewed with Claude Code (claude-opus-5-5): the default build gains one associated constant (Json::MEMBERS_PER_PROPERTY). New unsafe code is confined to the json-text module (SSE2/NEON byte scans), the magnus (Ruby) and pyo3 (Python) bindings, all behind features these consumers do not enable (they use default and serde_json). No IO or network access. Publisher remains Dmitry Dygalo (crates.io user 82692)."
 
 [[audits.libc]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
@@ -301,15 +313,33 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "1.12.3 -> 1.13.1"
 
+[[audits.regex]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.13.1 -> 1.13.2"
+notes = "Reviewed with Claude Code (claude-opus-5-5): library change is four redundant clones removed in builders.rs; the unsafe impl of std's Pattern trait is behind the nightly-only `pattern` feature. Remaining delta is tests and test data. Dependency bumps to regex-automata 0.4.19 and regex-syntax 0.8.12, audited alongside."
+
 [[audits.regex-automata]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "0.4.14 -> 0.4.16"
 
+[[audits.regex-automata]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.4.18 -> 0.4.19"
+notes = "Reviewed with Claude Code (claude-opus-5-5): bug fixes and hardening in safe code: ByteSet high bucket read from the right offset on deserialization, PikeVM clamps caller slots to the NFA's slot count, accelerated half search advances past the current position, bounded backtracker excluded when max_haystack_len is 0 (regex#1344), Span::offset uses checked_add, new Regex::is_match_with, pool capacity no longer queries available_parallelism. No new unsafe code, IO or dependencies."
+
 [[audits.regex-syntax]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "0.8.5 -> 0.8.11"
+
+[[audits.regex-syntax]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "0.8.11 -> 0.8.12"
+notes = "Reviewed with Claude Code (claude-opus-5-5): Parser::reset clears capture state so a parser can be reused, IntervalSet::canonicalize merges in place with in-bounds split_at_mut indexing, common-prefix lifting restricted to literals, classes and look-arounds (fixes leftmost-first preference), derive cleanups. No unsafe code, IO or dependencies."
 
 [[audits.rmcp]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
@@ -502,6 +532,12 @@ criteria = "safe-to-deploy"
 user-id = 6825 # Dan Gohman (sunfishcode)
 start = "2021-10-29"
 end = "2027-05-09"
+
+[[trusted.serde_json]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2019-02-28"
+end = "2027-10-27"
 
 [[trusted.tokio]]
 criteria = "safe-to-deploy"
