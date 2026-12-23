@@ -369,6 +369,12 @@ criteria = "safe-to-deploy"
 delta = "3.11.0 -> 3.12.1"
 notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
 
+[[audits.rmcp]]
+who = "Antigravity (gemini-carbon)"
+criteria = "safe-to-deploy"
+delta = "3.12.1 -> 3.13.0"
+notes = "Reviewed the full packaged source delta (45 files): adds bounded child-process max-line-length enforcement, list cursor validation, progress/sink stream flushing, and optional elicitation schema helpers. Zero unsafe blocks added; the only Command::new addition is in tests/test_child_process_max_line_length.rs."
+
 [[audits.rmcp-macros]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
@@ -391,6 +397,12 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "3.11.0 -> 3.12.1"
 notes = "Certified by the maintainer on 2026-12-06 for the rmcp 3.12.1 move that drops chrono (ADR 0003)."
+
+[[audits.rmcp-macros]]
+who = "Antigravity (gemini-carbon)"
+criteria = "safe-to-deploy"
+delta = "3.12.1 -> 3.13.0"
+notes = "Reviewed the full packaged source delta (2 Rust files: prompt_handler.rs, tool_handler.rs, +23 lines): minor attribute/token hygiene in derive codegen. Zero unsafe blocks, no IO, process, environment or network access."
 
 [[audits.rustc-hash]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
