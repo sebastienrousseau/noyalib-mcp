@@ -80,6 +80,9 @@ cargo install noyalib-mcp --locked
 docker run --rm -i ghcr.io/sebastienrousseau/noyalib-mcp:latest
 ```
 
+Cargo cannot install the manual page. In a clone, `make install` puts the
+server and `man noyalib-mcp` under `/usr/local`, or under `PREFIX`.
+
 The npm wrapper (`npx @sebastienrousseau/noyalib-mcp`) runs a binary only
 when its package carries a SHA-256 for your platform. Releases do not yet
 publish per-platform archives, so today it refuses to run and points to

@@ -13,11 +13,22 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 
 ## [Unreleased]
 
+### Added
+
+- The server has a manual page, `man noyalib-mcp`, in `docs/noyalib-mcp.1`. It
+  is written by hand, because the server reads its own arguments, and
+  a test compares it with `--help` both ways. `make install` and
+  `make uninstall` are new and take `PREFIX` and `DESTDIR`, and the
+  release archives carry the page. A new CI job fails when the page is missing or `man` warns about it.
+
 ### Changed
 
 - serde, serde_core and serde_derive move from 1.0.229, which was
   yanked upstream, to 1.0.230 in both lockfiles, with cargo-vet delta
   audits.
+- The MCP Inspector check requires `ws` 8.23.4 or later, so no version
+  affected by GHSA-25qv-j4h4-x525 (denial of service when parsing
+  WebSocket frames) can resolve. The check is not part of the crate.
 
 ## [v0.0.65] - 2026-12-07
 
