@@ -26,6 +26,9 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 - serde, serde_core and serde_derive move from 1.0.229, which was
   yanked upstream, to 1.0.230 in both lockfiles, with cargo-vet delta
   audits.
+- The MCP Inspector check requires `ws` 8.23.4 or later, so no version
+  affected by GHSA-25qv-j4h4-x525 (denial of service when parsing
+  WebSocket frames) can resolve. The check is not part of the crate.
 
 ## [v0.0.65] - 2026-12-07
 
