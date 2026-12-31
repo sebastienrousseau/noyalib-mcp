@@ -414,7 +414,7 @@ jobs:
           BIN=noyalib-mcp
           [ "${{ matrix.ext }}" = zip ] && BIN=noyalib-mcp.exe
           mkdir -p "dist/$NAME"
-          cp "target/${{ matrix.target }}/release/$BIN" LICENSE-MIT LICENSE-APACHE README.md "dist/$NAME/"
+          cp "target/${{ matrix.target }}/release/$BIN" LICENSE-MIT LICENSE-APACHE README.md docs/noyalib-mcp.1 "dist/$NAME/"
           cd dist
           if [ "${{ matrix.ext }}" = zip ]; then 7z a "$NAME.zip" "$NAME" > /dev/null; else tar -czf "$NAME.tar.gz" "$NAME"; fi
       - name: Attest build provenance

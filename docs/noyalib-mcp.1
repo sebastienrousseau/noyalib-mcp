@@ -1,0 +1,105 @@
+.\" SPDX-FileCopyrightText: 2026 Noyalib
+.\" SPDX-License-Identifier: MIT OR Apache-2.0
+.\" Written by hand: noyalib-mcp reads its own arguments. tests/man.rs
+.\" compares this page with the output of noyalib-mcp --help.
+.TH NOYALIB\-MCP 1 2026-12-31 "noyalib-mcp 0.0.65" "User Commands"
+.SH NAME
+noyalib-mcp \- let AI agents read and edit YAML files
+.SH SYNOPSIS
+.B noyalib\-mcp
+.RI [ option " ...]"
+.SH DESCRIPTION
+.B noyalib\-mcp
+is a server for the Model Context Protocol (MCP).
+An AI agent uses it to read, change and check YAML.
+A change keeps the comments and the layout of the rest of the file.
+.PP
+You do not usually start it yourself: the program with the agent starts
+it.
+Without an option it reads messages from the standard input and answers on
+the standard output.
+In a terminal it seems to hang, because it waits for a message.
+.PP
+With another transport it listens for HTTP and prints its address on the
+standard error.
+Ctrl+C stops it.
+It does not ask who is calling: keep it on your own computer, or behind a
+gateway that you trust.
+.SH OPTIONS
+An option and its value can also be written as one word, for example
+.BR \-\-port=8001 .
+.TP
+\fB\-\-transport\fR <name>
+How the server talks to the agent:
+.B stdio
+(the default),
+.B streamable\-http
+at the path /mcp, or
+.B sse
+at the path /sse, for older programs.
+.TP
+\fB\-\-host\fR <address>
+The address on which the server listens for HTTP.
+The default is 127.0.0.1, which only your own computer can reach.
+.TP
+\fB\-\-port\fR <number>
+The port on which the server listens for HTTP.
+The default is 8000; with 0 the system chooses a free port.
+.TP
+\fB\-\-root\fR <dir>
+The only directory in which the agent may read and write files.
+The default is the directory in which the server starts.
+Without this option the server does not start in / or in your home
+directory.
+.TP
+\fB\-\-profile\fR <name>
+The rules for YAML:
+.B strict
+(the default) is made for text that you do not trust, and refuses for
+example a key that occurs twice;
+.B standard
+allows more.
+.TP
+\fB\-\-max\-sessions\fR <n>
+How many sessions the server holds at once over HTTP.
+The default is 64.
+.TP
+\fB\-\-version\fR
+Print the version and stop.
+.B \-V
+does the same.
+.TP
+\fB\-\-help\fR
+Print a short help text and stop.
+.B \-h
+does the same.
+.SH EXIT STATUS
+.TP
+.B 0
+The agent closed the connection, Ctrl+C stopped a server that listens for
+HTTP, or the version or the help text was printed.
+.TP
+.B 1
+The server cannot run, for example because the port is in use.
+.TP
+.B 2
+An option is wrong, or the directory for the files cannot be used.
+.SH EXAMPLES
+Let an agent work on the files in one directory:
+.PP
+.EX
+$ noyalib\-mcp \-\-root ./config
+.EE
+.PP
+Listen for HTTP:
+.PP
+.EX
+$ noyalib\-mcp \-\-transport streamable\-http \-\-root ./config
+listening on http://127.0.0.1:8000/mcp
+.EE
+.SH REPORTING BUGS
+Report a bug at <https://github.com/sebastienrousseau/noyalib\-mcp/issues>.
+.SH SEE ALSO
+.BR noyalib\-lsp (1),
+.BR noyafmt (1),
+.BR noyavalidate (1)

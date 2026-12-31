@@ -13,6 +13,14 @@ see that repository's `CHANGELOG.md` for the release-wide notes.
 
 ## [Unreleased]
 
+### Added
+
+- The server has a manual page, `man noyalib-mcp`, in `docs/noyalib-mcp.1`. It
+  is written by hand, because the server reads its own arguments, and
+  a test compares it with `--help` both ways. `make install` and
+  `make uninstall` are new and take `PREFIX` and `DESTDIR`, and the
+  release archives carry the page. A new CI job fails when the page is missing or `man` warns about it.
+
 ### Changed
 
 - serde, serde_core and serde_derive move from 1.0.229, which was
